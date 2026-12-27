@@ -1,0 +1,13 @@
+{
+  "name": "tandoori-nights",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node -e \"const { spawn } = require('node:child_process'); const b = spawn('npm', ['run', 'dev', '--prefix', 'backend'], { stdio: 'inherit' }); const f = spawn('npm', ['run', 'dev', '--prefix', 'frontend'], { stdio: 'inherit' }); process.on('SIGINT', () => { b.kill(); f.kill(); process.exit(); });\"",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "typecheck": "npm run typecheck --prefix backend && npm run typecheck --prefix frontend",
+    "lint": "npm run lint --prefix frontend"
+  }
+}

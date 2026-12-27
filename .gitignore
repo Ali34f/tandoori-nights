@@ -177,3 +177,10 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+
+# Local runtime auth database & build
+data/
+backend/data/
+backend/dist/
+
+

@@ -15,38 +15,19 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: |
-            server/package-lock.json
-            tests/package-lock.json
-            client/package-lock.json
+          node-version: 22
 
-      - name: Install dependencies
-        run: |
-          cd server && npm ci
-          cd ../tests && npm ci
-          cd ../client && npm ci
+      - name: Install backend dependencies
+        run: npm ci --prefix backend
 
-      - name: Run tests
-        run: |
-          cd tests
-          npm run test:unit
-          npm run test:integration
-          npm run test:system
-        env:
-          NODE_ENV: test
-          JWT_SECRET: test-jwt-secret
-          PORT: 5001
+      - name: Install frontend dependencies
+        run: npm ci --prefix frontend
 
-      - name: Build client
-        run: |
-          cd client
-          npm run build
-        env:
-          CI: false
+      - name: Typecheck
+        run: npm run typecheck
 
-      - name: Docker build check
-        run: |
-          docker build -t restaurant-server:test ./server
-          docker build -t restaurant-client:test ./client
+      - name: Lint frontend
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build

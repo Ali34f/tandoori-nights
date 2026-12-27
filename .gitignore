@@ -166,8 +166,6 @@ develop-eggs/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
 parts/
 sdist/
 var/
@@ -179,8 +177,10 @@ share/python-wheels/
 MANIFEST
 
 # Local runtime auth database & build
-data/
-backend/data/
-backend/dist/
+/backend/data/
+/backend/dist/
+**/.next/
+!.env.example
+!**/.env.example
 
 
